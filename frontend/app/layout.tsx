@@ -3,6 +3,7 @@ import { AR_One_Sans, Adamina, Fragment_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ThemeToggle } from "@/components/theme-toggle";
 import "./globals.css";
+import SessionProvider from "@/providers/session-provider";
 
 const fontSans = AR_One_Sans({
   weight: "400",
@@ -40,7 +41,9 @@ export default function RootLayout({
           defaultTheme="system"
           enableSystem
         >
-          {children}
+          <SessionProvider>
+            {children}
+          </SessionProvider>
           <ThemeToggle />
         </ThemeProvider>
       </body>
